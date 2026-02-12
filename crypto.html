@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Capital Gains Tax Calculator 2026 | Bitcoin Tax | FinanceHub</title>
+  <meta name="description" content="Free Crypto Tax Calculator 2026. Calculate capital gains on Bitcoin, Ethereum, and altcoins. Estimate short-term vs long-term taxes.">
+  <style>
+    :root{--bg-primary:#020617;--bg-secondary:#0f172a;--accent:#10b981;--accent-light:#34d399;--accent-glow:rgba(16,185,129,0.3);--text-primary:#f8fafc;--text-secondary:#94a3b8;--text-muted:#64748b;--border:rgba(148,163,184,0.15);--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;--glass:rgba(15,23,42,0.7);--glass-border:rgba(148,163,184,0.1)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh}
+    .bg-gradient{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 20% 20%,rgba(16,185,129,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(59,130,246,0.05) 0%,transparent 50%)}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(2,6,23,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:0.75rem 2rem}
+    .navbar-container{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:1.5rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:0.5rem}
+    .logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .nav-links{display:flex;gap:2rem;align-items:center}
+    .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s ease}
+    .nav-links a:hover{color:var(--accent)}
+    .text-accent{color:var(--accent)!important}
+    .mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer}
+    .main-content{padding-top:80px;min-height:100vh}
+    .tool-container{max-width:1400px;margin:0 auto;padding:2rem}
+    .tool-header{text-align:center;margin-bottom:3rem}
+    .tool-header h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;background:linear-gradient(135deg,var(--text-primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
+    .tool-header p{color:var(--text-secondary);font-size:1.1rem;max-width:600px;margin:0 auto}
+    .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem}
+    .glass-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+    .card-title{font-size:1.25rem;font-weight:600;margin-bottom:1.5rem;color:var(--text-primary);display:flex;align-items:center;gap:0.75rem}
+    .form-group{margin-bottom:1.5rem}
+    .form-label{display:block;margin-bottom:0.5rem;color:var(--text-secondary);font-size:0.875rem;font-weight:500}
+    .form-input,.form-select{width:100%;padding:0.875rem 1rem;background:rgba(2,6,23,0.6);border:1px solid var(--border);border-radius:12px;color:var(--text-primary);font-size:1rem}
+    .form-input:focus,.form-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1.25rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:1rem 2rem;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;border:none}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--bg-primary)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--accent-glow)}
+    .btn-full{width:100%}
+    .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .result-item{background:rgba(2,6,23,0.5);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+    .result-label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem}
+    .result-value{font-size:1.5rem;font-weight:700;color:var(--accent)}
+    .result-value.negative{color:var(--danger)}
+    .result-value.positive{color:var(--success)}
+    .chart-container{position:relative;height:300px;margin-top:1rem}
+    .loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(2,6,23,0.95);z-index:2000;display:none;flex-direction:column;align-items:center;justify-content:center}
+    .loading-overlay.active{display:flex}
+    .loading-spinner{width:60px;height:60px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:1.5rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loading-text{font-size:1.25rem;color:var(--text-primary);margin-bottom:2rem}
+    .ad-container{background:rgba(15,23,42,0.9);border:2px dashed var(--accent);border-radius:16px;padding:2rem;text-align:center;max-width:600px;width:90%}
+    .ad-placeholder{background:rgba(16,185,129,0.1);border-radius:12px;padding:3rem 2rem;color:var(--accent);font-size:1.1rem}
+    .educational-section{max-width:900px;margin:4rem auto;padding:3rem 2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px}
+    .educational-section h2{font-size:1.75rem;font-weight:700;margin-bottom:1.5rem;color:var(--text-primary)}
+    .educational-section h3{font-size:1.25rem;font-weight:600;margin:2rem 0 1rem;color:var(--accent)}
+    .educational-section p{color:var(--text-secondary);margin-bottom:1rem;line-height:1.8}
+    .keywords-section{max-width:1400px;margin:2rem auto;padding:2rem;background:rgba(15,23,42,0.5);border-radius:16px;border:1px solid var(--glass-border)}
+    .keywords-section h4{font-size:0.875rem;color:var(--text-muted);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.05em}
+    .keywords-list{display:flex;flex-wrap:wrap;gap:0.5rem}
+    .keyword-tag{background:rgba(16,185,129,0.1);color:var(--accent);padding:0.375rem 0.875rem;border-radius:20px;font-size:0.8rem;font-weight:500}
+    .sponsor-banner{background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(59,130,246,0.1));border:2px solid var(--accent);border-radius:16px;padding:2rem;text-align:center;margin:2rem auto;max-width:800px}
+    .sponsor-banner h3{font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;color:var(--accent)}
+    .sponsor-banner p{color:var(--text-secondary);margin-bottom:1rem}
+    .sponsor-email{display:inline-flex;align-items:center;gap:0.5rem;color:var(--accent);font-size:1.25rem;font-weight:700;text-decoration:none;padding:0.75rem 1.5rem;background:rgba(16,185,129,0.1);border-radius:12px;transition:all 0.3s ease}
+    .sponsor-email:hover{background:rgba(16,185,129,0.2);transform:translateY(-2px)}
+    .sponsorship-section{text-align:center;padding:3rem 2rem;background:linear-gradient(135deg,rgba(16,185,129,0.05),rgba(59,130,246,0.05));border-top:1px solid var(--glass-border);margin-top:4rem}
+    .sponsorship-section h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--text-primary)}
+    .sponsorship-section p{color:var(--text-secondary);margin-bottom:1rem}
+    .sponsorship-email{display:inline-flex;align-items:center;gap:0.5rem;color:var(--accent);font-size:1.1rem;font-weight:600;text-decoration:none;transition:all 0.3s ease}
+    .sponsorship-email:hover{color:var(--accent-light);transform:translateY(-2px)}
+    .footer{background:rgba(2,6,23,0.9);border-top:1px solid var(--glass-border);padding:3rem 2rem 2rem;margin-top:2rem}
+    .footer-content{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3rem;margin-bottom:2rem}
+    .footer-section h4{font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--text-primary)}
+    .footer-section ul{list-style:none}
+    .footer-section li{margin-bottom:0.5rem}
+    .footer-section a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;transition:color 0.3s ease}
+    .footer-section a:hover{color:var(--accent)}
+    .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid var(--glass-border);color:var(--text-muted);font-size:0.875rem}
+    @media(max-width:968px){.tool-grid{grid-template-columns:1fr}}
+    @media(max-width:768px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(2,6,23,0.98);flex-direction:column;padding:1rem}.nav-links.active{display:flex}.mobile-menu-btn{display:block}.tool-container{padding:1rem}}
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Calculating your crypto tax liability...</p>
+    <div class="ad-container"><div class="ad-placeholder">₿ Advertisement Space<br><small>sponsor.me.website@gmail.com</small></div></div>
+  </div>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo"><span class="logo-icon">FH</span>FinanceHub</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="tax-calc.html">Tax Calc</a>
+        <a href="mortgage.html">Mortgage</a>
+        <a href="crypto.html" class="text-accent">Crypto</a>
+        <a href="inflation.html">Inflation</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="student-loans.html">Student Loans</a>
+        <a href="credit-cards.html">Credit Cards</a>
+        <a href="emergency-fund.html">Emergency Fund</a>
+        <a href="fire-timer.html">FIRE Timer</a>
+        <a href="startup-costs.html">Startup Costs</a>
+      </div>
+    </div>
+  </nav>
+  <main class="main-content">
+    <div class="tool-container">
+      <header class="tool-header">
+        <h1>Crypto Capital Gains Tax Calculator</h1>
+        <p>Calculate your cryptocurrency tax liability for Bitcoin, Ethereum, and altcoins.</p>
+      </header>
+      
+      <div class="sponsor-banner">
+        <h3>📢 Sponsor This Space</h3>
+        <p>Reach millions of financially-savvy users. Partner with FinanceHub 2026.</p>
+        <a href="mailto:sponsor.me.website@gmail.com" class="sponsor-email">📧 sponsor.me.website@gmail.com</a>
+      </div>
+      
+      <div class="tool-grid">
+        <div class="glass-card">
+          <h2 class="card-title">💎 Transaction Details</h2>
+          <div class="form-group"><label class="form-label">Cryptocurrency</label><select class="form-select" id="cryptoType"><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="other">Other Altcoin</option></select></div>
+          <div class="form-group"><label class="form-label">Cost Basis ($) - What you paid</label><input type="text" class="form-input" id="costBasis" placeholder="10000" value="10000"></div>
+          <div class="form-group"><label class="form-label">Proceeds ($) - Sale price</label><input type="text" class="form-input" id="proceeds" placeholder="25000" value="25000"></div>
+          <div class="form-group"><label class="form-label">Holding Period</label><select class="form-select" id="holdingPeriod"><option value="short">Short-term (≤ 1 year)</option><option value="long">Long-term (> 1 year)</option></select></div>
+          <div class="form-group"><label class="form-label">Your Filing Status</label><select class="form-select" id="filingStatus"><option value="single">Single</option><option value="married">Married Filing Jointly</option><option value="head">Head of Household</option></select></div>
+          <div class="form-group"><label class="form-label">Annual Taxable Income ($)</label><input type="text" class="form-input" id="annualIncome" placeholder="75000" value="75000"></div>
+          <div class="form-group"><label class="form-label">Transaction Fees ($)</label><input type="text" class="form-input" id="fees" placeholder="100" value="100"></div>
+          <button class="btn btn-primary btn-full" id="calculateBtn">🧮 Calculate Crypto Tax</button>
+        </div>
+        <div class="glass-card">
+          <h2 class="card-title">📊 Tax Analysis</h2>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-label">Capital Gain</div><div class="result-value positive" id="capitalGain">$14,900</div></div>
+            <div class="result-item"><div class="result-label">Gain Type</div><div class="result-value" id="gainType">Long-term</div></div>
+            <div class="result-item"><div class="result-label">Tax Rate Applied</div><div class="result-value" id="taxRate">15%</div></div>
+            <div class="result-item"><div class="result-label">Estimated Tax</div><div class="result-value" id="estimatedTax">$2,235</div></div>
+          </div>
+          <div class="result-item" style="background:rgba(16,185,129,0.1);border-color:var(--accent)"><div class="result-label">Net Profit After Tax</div><div class="result-value positive" id="netProfit" style="font-size:2rem">$12,665</div></div>
+          <div class="result-grid mt-3">
+            <div class="result-item"><div class="result-label">Return on Investment</div><div class="result-value positive" id="roi">149%</div></div>
+            <div class="result-item"><div class="result-label">After-Tax ROI</div><div class="result-value positive" id="afterTaxRoi">126.65%</div></div>
+          </div>
+          <div class="result-item mt-3" id="taxTip" style="background:rgba(59,130,246,0.1);border-color:var(--info)"><div class="result-label">Tax Optimization Tip</div><div style="color:var(--text-secondary);margin-top:0.5rem;font-size:0.9rem">Consider holding for 1+ years to qualify for lower long-term capital gains rates.</div></div>
+          <div class="chart-container"><canvas id="cryptoChart"></canvas></div>
+        </div>
+      </div>
+      
+      <section class="educational-section">
+        <h2>Complete Guide to Cryptocurrency Taxes</h2>
+        <p>Cryptocurrency taxation has evolved significantly as digital assets have become mainstream. The IRS treats cryptocurrency as property, not currency, which means every transaction can trigger a taxable event.</p>
+        <h3>How Cryptocurrency is Taxed</h3>
+        <p>The IRS classifies cryptocurrency as property for tax purposes. When you sell, trade, or dispose of cryptocurrency, you must calculate the difference between your proceeds and cost basis.</p>
+        <h3>Short-Term vs Long-Term Capital Gains</h3>
+        <p>Short-term gains (held ≤1 year) are taxed at ordinary income rates up to 37%. Long-term gains (held >1 year) benefit from preferential rates of 0%, 15%, or 20%.</p>
+        <h3>Tax Loss Harvesting</h3>
+        <p>Unlike securities, cryptocurrency is not subject to the wash sale rule. You can sell crypto at a loss and immediately repurchase it to realize the loss for tax purposes.</p>
+      </section>
+      
+      <section class="keywords-section">
+        <h4>Related Crypto Tax Topics</h4>
+        <div class="keywords-list">
+          <span class="keyword-tag">crypto tax calculator</span>
+          <span class="keyword-tag">bitcoin tax</span>
+          <span class="keyword-tag">capital gains crypto</span>
+          <span class="keyword-tag">cryptocurrency taxes</span>
+          <span class="keyword-tag">ethereum tax</span>
+          <span class="keyword-tag">NFT taxes</span>
+          <span class="keyword-tag">crypto mining tax</span>
+          <span class="keyword-tag">staking rewards tax</span>
+          <span class="keyword-tag">DeFi taxes</span>
+          <span class="keyword-tag">tax loss harvesting</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <section class="sponsorship-section">
+    <h3>🤝 Become a Sponsor</h3>
+    <p>Reach millions of financially-savvy users. Partner with FinanceHub 2026.</p>
+    <a href="mailto:sponsor.me.website@gmail.com" class="sponsorship-email">📧 sponsor.me.website@gmail.com</a>
+  </section>
+  
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>FinanceHub 2026</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tax-calc.html">Tax Calculator</a></li>
+          <li><a href="mortgage.html">Mortgage Calculator</a></li>
+          <li><a href="crypto.html">Crypto Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>All Tools</h4>
+        <ul>
+          <li><a href="inflation.html">Inflation Calculator</a></li>
+          <li><a href="invoice.html">Invoice Generator</a></li>
+          <li><a href="student-loans.html">Student Loan Calculator</a></li>
+          <li><a href="credit-cards.html">Credit Card Rewards</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="emergency-fund.html">Emergency Fund</a></li>
+          <li><a href="fire-timer.html">FIRE Calculator</a></li>
+          <li><a href="startup-costs.html">Startup Costs</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="mailto:sponsor.me.website@gmail.com">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FinanceHub. All rights reserved. 100% Privacy-First. No data stored.</p>
+    </div>
+  </footer>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    (function(){
+      const menuBtn=document.getElementById('mobileMenuBtn');
+      const navLinks=document.getElementById('navLinks');
+      if(menuBtn&&navLinks){menuBtn.addEventListener('click',()=>{navLinks.classList.toggle('active')});navLinks.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{navLinks.classList.remove('active')})})}
+      
+      function formatCurrency(value){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value)}
+      function parseInput(value){if(!value)return 0;return parseFloat(value.toString().replace(/[^0-9.-]/g,''))||0}
+      
+      const longTermBrackets={single:[{limit:47025,rate:0},{limit:518900,rate:0.15},{limit:Infinity,rate:0.20}],married:[{limit:94050,rate:0},{limit:583750,rate:0.15},{limit:Infinity,rate:0.20}],head:[{limit:63000,rate:0},{limit:551350,rate:0.15},{limit:Infinity,rate:0.20}]};
+      const shortTermBrackets={single:[{limit:11600,rate:0.10},{limit:47150,rate:0.12},{limit:100525,rate:0.22},{limit:191950,rate:0.24},{limit:243725,rate:0.32},{limit:609350,rate:0.35},{limit:Infinity,rate:0.37}],married:[{limit:23200,rate:0.10},{limit:94300,rate:0.12},{limit:201050,rate:0.22},{limit:383900,rate:0.24},{limit:487450,rate:0.32},{limit:731200,rate:0.35},{limit:Infinity,rate:0.37}],head:[{limit:16550,rate:0.10},{limit:63100,rate:0.12},{limit:100500,rate:0.22},{limit:191950,rate:0.24},{limit:243700,rate:0.32},{limit:609350,rate:0.35},{limit:Infinity,rate:0.37}]};
+      
+      function getTaxRate(income,brackets){for(const bracket of brackets){if(income<=bracket.limit)return bracket.rate}return brackets[brackets.length-1].rate}
+      
+      let cryptoChart=null;
+      
+      function calculateCryptoTax(){
+        const costBasis=parseInput(document.getElementById('costBasis').value)||0;
+        const proceeds=parseInput(document.getElementById('proceeds').value)||0;
+        const fees=parseInput(document.getElementById('fees').value)||0;
+        const holdingPeriod=document.getElementById('holdingPeriod').value;
+        const filingStatus=document.getElementById('filingStatus').value;
+        const annualIncome=parseInput(document.getElementById('annualIncome').value)||0;
+        
+        const capitalGain=proceeds-costBasis-fees;
+        const isLongTerm=holdingPeriod==='long';
+        let taxRate,estimatedTax;
+        
+        if(capitalGain<=0){taxRate=0;estimatedTax=0}
+        else if(isLongTerm){taxRate=getTaxRate(annualIncome,longTermBrackets[filingStatus]);estimatedTax=capitalGain*taxRate}
+        else{taxRate=getTaxRate(annualIncome,shortTermBrackets[filingStatus]);estimatedTax=capitalGain*taxRate}
+        
+        const netProfit=capitalGain-estimatedTax;
+        const roi=costBasis>0?((proceeds-costBasis)/costBasis)*100:0;
+        const afterTaxRoi=costBasis>0?(netProfit/costBasis)*100:0;
+        
+        document.getElementById('capitalGain').textContent=formatCurrency(capitalGain);
+        document.getElementById('capitalGain').className='result-value '+(capitalGain>=0?'positive':'negative');
+        document.getElementById('gainType').textContent=isLongTerm?'Long-term':'Short-term';
+        document.getElementById('taxRate').textContent=(taxRate*100).toFixed(0)+'%';
+        document.getElementById('estimatedTax').textContent=formatCurrency(estimatedTax);
+        document.getElementById('netProfit').textContent=formatCurrency(netProfit);
+        document.getElementById('netProfit').className='result-value '+(netProfit>=0?'positive':'negative');
+        document.getElementById('roi').textContent=roi.toFixed(1)+'%';
+        document.getElementById('roi').className='result-value '+(roi>=0?'positive':'negative');
+        document.getElementById('afterTaxRoi').textContent=afterTaxRoi.toFixed(2)+'%';
+        document.getElementById('afterTaxRoi').className='result-value '+(afterTaxRoi>=0?'positive':'negative');
+        
+        const tipEl=document.getElementById('taxTip');
+        if(capitalGain>0&&!isLongTerm&&annualIncome>47025){tipEl.querySelector('div:last-child').textContent='Consider holding for 1+ years to qualify for lower long-term capital gains rates (0-20% vs 10-37%).'}
+        else if(capitalGain<0){tipEl.querySelector('div:last-child').textContent='You have a capital loss that can offset other gains and up to $3,000 of ordinary income.'}
+        else if(isLongTerm&&taxRate===0){tipEl.querySelector('div:last-child').textContent='Excellent! Your income level qualifies for 0% long-term capital gains rate.'}
+        else{tipEl.querySelector('div:last-child').textContent='Consider tax loss harvesting to offset gains and reduce your tax liability.'}
+        
+        updateChart(costBasis,capitalGain,estimatedTax,netProfit);
+      }
+      
+      function updateChart(costBasis,gain,tax,netProfit){
+        const ctx=document.getElementById('cryptoChart').getContext('2d');
+        if(cryptoChart)cryptoChart.destroy();
+        cryptoChart=new Chart(ctx,{type:'bar',data:{labels:['Cost Basis','Capital Gain','Tax Owed','Net Profit'],datasets:[{data:[costBasis,gain,tax,netProfit],backgroundColor:['#64748b','#10b981','#ef4444','#22c55e'],borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:function(value){return'$'+(value/1000)+'k'}}}}}});
+      }
+      
+      document.getElementById('calculateBtn').addEventListener('click',function(){
+        const loadingOverlay=document.getElementById('loadingOverlay');
+        loadingOverlay.classList.add('active');
+        setTimeout(()=>{loadingOverlay.classList.remove('active');calculateCryptoTax()},3000);
+      });
+      
+      document.querySelectorAll('.form-input,.form-select').forEach(input=>{input.addEventListener('change',calculateCryptoTax)});
+      
+      Chart.defaults.color='#94a3b8';
+      Chart.defaults.borderColor='rgba(148,163,184,0.1)';
+      
+      calculateCryptoTax();
+    })();
+  </script>
+</body>
+</html>

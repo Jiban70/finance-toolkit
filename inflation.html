@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inflation Calculator 2026 | Savings Projection | FinanceHub</title>
+  <meta name="description" content="Free Inflation Calculator 2026. See how inflation erodes purchasing power and how compound interest helps you beat it.">
+  <style>
+    :root{--bg-primary:#020617;--bg-secondary:#0f172a;--accent:#10b981;--accent-light:#34d399;--accent-glow:rgba(16,185,129,0.3);--text-primary:#f8fafc;--text-secondary:#94a3b8;--text-muted:#64748b;--border:rgba(148,163,184,0.15);--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;--glass:rgba(15,23,42,0.7);--glass-border:rgba(148,163,184,0.1)}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;min-height:100vh}
+    .bg-gradient{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 20% 20%,rgba(16,185,129,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(59,130,246,0.05) 0%,transparent 50%)}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(2,6,23,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:0.75rem 2rem}
+    .navbar-container{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:1.5rem;font-weight:700;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:0.5rem}
+    .logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .nav-links{display:flex;gap:2rem;align-items:center}
+    .nav-links a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s ease}
+    .nav-links a:hover{color:var(--accent)}
+    .text-accent{color:var(--accent)!important}
+    .mobile-menu-btn{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer}
+    .main-content{padding-top:80px;min-height:100vh}
+    .tool-container{max-width:1400px;margin:0 auto;padding:2rem}
+    .tool-header{text-align:center;margin-bottom:3rem}
+    .tool-header h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;background:linear-gradient(135deg,var(--text-primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
+    .tool-header p{color:var(--text-secondary);font-size:1.1rem;max-width:600px;margin:0 auto}
+    .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem}
+    .glass-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+    .card-title{font-size:1.25rem;font-weight:600;margin-bottom:1.5rem;color:var(--text-primary);display:flex;align-items:center;gap:0.75rem}
+    .form-group{margin-bottom:1.5rem}
+    .form-label{display:block;margin-bottom:0.5rem;color:var(--text-secondary);font-size:0.875rem;font-weight:500}
+    .form-input,.form-select{width:100%;padding:0.875rem 1rem;background:rgba(2,6,23,0.6);border:1px solid var(--border);border-radius:12px;color:var(--text-primary);font-size:1rem}
+    .form-input:focus,.form-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    .form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:1.25rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:1rem 2rem;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;border:none}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:var(--bg-primary)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--accent-glow)}
+    .btn-full{width:100%}
+    .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .result-item{background:rgba(2,6,23,0.5);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+    .result-label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem}
+    .result-value{font-size:1.5rem;font-weight:700;color:var(--accent)}
+    .result-value.negative{color:var(--danger)}
+    .result-value.positive{color:var(--success)}
+    .chart-container{position:relative;height:300px;margin-top:1rem}
+    .loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(2,6,23,0.95);z-index:2000;display:none;flex-direction:column;align-items:center;justify-content:center}
+    .loading-overlay.active{display:flex}
+    .loading-spinner{width:60px;height:60px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:1.5rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loading-text{font-size:1.25rem;color:var(--text-primary);margin-bottom:2rem}
+    .ad-container{background:rgba(15,23,42,0.9);border:2px dashed var(--accent);border-radius:16px;padding:2rem;text-align:center;max-width:600px;width:90%}
+    .ad-placeholder{background:rgba(16,185,129,0.1);border-radius:12px;padding:3rem 2rem;color:var(--accent);font-size:1.1rem}
+    .educational-section{max-width:900px;margin:4rem auto;padding:3rem 2rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px}
+    .educational-section h2{font-size:1.75rem;font-weight:700;margin-bottom:1.5rem;color:var(--text-primary)}
+    .educational-section h3{font-size:1.25rem;font-weight:600;margin:2rem 0 1rem;color:var(--accent)}
+    .educational-section p{color:var(--text-secondary);margin-bottom:1rem;line-height:1.8}
+    .keywords-section{max-width:1400px;margin:2rem auto;padding:2rem;background:rgba(15,23,42,0.5);border-radius:16px;border:1px solid var(--glass-border)}
+    .keywords-section h4{font-size:0.875rem;color:var(--text-muted);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.05em}
+    .keywords-list{display:flex;flex-wrap:wrap;gap:0.5rem}
+    .keyword-tag{background:rgba(16,185,129,0.1);color:var(--accent);padding:0.375rem 0.875rem;border-radius:20px;font-size:0.8rem;font-weight:500}
+    .sponsor-banner{background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(59,130,246,0.1));border:2px solid var(--accent);border-radius:16px;padding:2rem;text-align:center;margin:2rem auto;max-width:800px}
+    .sponsor-banner h3{font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;color:var(--accent)}
+    .sponsor-banner p{color:var(--text-secondary);margin-bottom:1rem}
+    .sponsor-email{display:inline-flex;align-items:center;gap:0.5rem;color:var(--accent);font-size:1.25rem;font-weight:700;text-decoration:none;padding:0.75rem 1.5rem;background:rgba(16,185,129,0.1);border-radius:12px;transition:all 0.3s ease}
+    .sponsor-email:hover{background:rgba(16,185,129,0.2);transform:translateY(-2px)}
+    .sponsorship-section{text-align:center;padding:3rem 2rem;background:linear-gradient(135deg,rgba(16,185,129,0.05),rgba(59,130,246,0.05));border-top:1px solid var(--glass-border);margin-top:4rem}
+    .sponsorship-section h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--text-primary)}
+    .sponsorship-section p{color:var(--text-secondary);margin-bottom:1rem}
+    .sponsorship-email{display:inline-flex;align-items:center;gap:0.5rem;color:var(--accent);font-size:1.1rem;font-weight:600;text-decoration:none;transition:all 0.3s ease}
+    .sponsorship-email:hover{color:var(--accent-light);transform:translateY(-2px)}
+    .footer{background:rgba(2,6,23,0.9);border-top:1px solid var(--glass-border);padding:3rem 2rem 2rem;margin-top:2rem}
+    .footer-content{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3rem;margin-bottom:2rem}
+    .footer-section h4{font-size:1rem;font-weight:600;margin-bottom:1rem;color:var(--text-primary)}
+    .footer-section ul{list-style:none}
+    .footer-section li{margin-bottom:0.5rem}
+    .footer-section a{color:var(--text-secondary);text-decoration:none;font-size:0.9rem;transition:color 0.3s ease}
+    .footer-section a:hover{color:var(--accent)}
+    .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid var(--glass-border);color:var(--text-muted);font-size:0.875rem}
+    @media(max-width:968px){.tool-grid{grid-template-columns:1fr}}
+    @media(max-width:768px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(2,6,23,0.98);flex-direction:column;padding:1rem}.nav-links.active{display:flex}.mobile-menu-btn{display:block}.tool-container{padding:1rem}}
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-text">Projecting your financial future...</p>
+    <div class="ad-container"><div class="ad-placeholder">📈 Advertisement Space<br><small>sponsor.me.website@gmail.com</small></div></div>
+  </div>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="logo"><span class="logo-icon">FH</span>FinanceHub</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="tax-calc.html">Tax Calc</a>
+        <a href="mortgage.html">Mortgage</a>
+        <a href="crypto.html">Crypto</a>
+        <a href="inflation.html" class="text-accent">Inflation</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="student-loans.html">Student Loans</a>
+        <a href="credit-cards.html">Credit Cards</a>
+        <a href="emergency-fund.html">Emergency Fund</a>
+        <a href="fire-timer.html">FIRE Timer</a>
+        <a href="startup-costs.html">Startup Costs</a>
+      </div>
+    </div>
+  </nav>
+  <main class="main-content">
+    <div class="tool-container">
+      <header class="tool-header">
+        <h1>Inflation & Savings Projection Calculator</h1>
+        <p>See how inflation erodes your purchasing power and how compound interest helps you stay ahead.</p>
+      </header>
+      
+      <div class="sponsor-banner">
+        <h3>📢 Sponsor This Space</h3>
+        <p>Reach millions of financially-savvy users. Partner with FinanceHub 2026.</p>
+        <a href="mailto:sponsor.me.website@gmail.com" class="sponsor-email">📧 sponsor.me.website@gmail.com</a>
+      </div>
+      
+      <div class="tool-grid">
+        <div class="glass-card">
+          <h2 class="card-title">💵 Savings Details</h2>
+          <div class="form-group"><label class="form-label">Current Savings ($)</label><input type="text" class="form-input" id="currentSavings" placeholder="50000" value="50000"></div>
+          <div class="form-group"><label class="form-label">Monthly Contribution ($)</label><input type="text" class="form-input" id="monthlyContrib" placeholder="1000" value="1000"></div>
+          <div class="form-group"><label class="form-label">Annual Return Rate (%)</label><input type="text" class="form-input" id="returnRate" placeholder="7" value="7"></div>
+          <div class="form-group"><label class="form-label">Inflation Rate (%)</label><input type="text" class="form-input" id="inflationRate" placeholder="3" value="3"></div>
+          <div class="form-group"><label class="form-label">Time Period (years)</label><input type="text" class="form-input" id="timePeriod" placeholder="20" value="20"></div>
+          <button class="btn btn-primary btn-full" id="calculateBtn">🧮 Project Future Value</button>
+        </div>
+        <div class="glass-card">
+          <h2 class="card-title">📊 Projection Results</h2>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-label">Nominal Future Value</div><div class="result-value" id="nominalValue">$1,047,651</div></div>
+            <div class="result-item"><div class="result-label">Inflation-Adjusted Value</div><div class="result-value" id="realValue">$580,270</div></div>
+            <div class="result-item"><div class="result-label">Total Contributions</div><div class="result-value" id="totalContrib">$290,000</div></div>
+            <div class="result-item"><div class="result-label">Investment Growth</div><div class="result-value positive" id="investmentGrowth">$757,651</div></div>
+          </div>
+          <div class="result-item" style="background:rgba(239,68,68,0.1);border-color:var(--danger)"><div class="result-label">Purchasing Power Lost to Inflation</div><div class="result-value negative" id="inflationLoss" style="font-size:1.75rem">$467,381</div></div>
+          <div class="result-grid mt-3">
+            <div class="result-item"><div class="result-label">Real Annual Return</div><div class="result-value" id="realReturn">3.88%</div></div>
+            <div class="result-item"><div class="result-label">Today's Equivalent</div><div class="result-value" id="todayEquivalent">$580,270</div></div>
+          </div>
+          <div class="chart-container"><canvas id="inflationChart"></canvas></div>
+        </div>
+      </div>
+      
+      <section class="educational-section">
+        <h2>Understanding Inflation and Your Money's Real Value</h2>
+        <p>Inflation is often called the "silent thief" of wealth because it gradually erodes the purchasing power of your money.</p>
+        <h3>What is Inflation?</h3>
+        <p>Inflation represents the rate at which the general level of prices for goods and services rises, causing purchasing power to fall. The most common measure is the Consumer Price Index (CPI).</p>
+        <h3>The Power of Compound Interest vs Inflation</h3>
+        <p>Compound interest allows your money to grow exponentially over time. However, inflation works against this growth by reducing the real value of your returns.</p>
+        <h3>Assets That Beat Inflation</h3>
+        <p>Stocks have historically provided the best long-term protection against inflation. Real estate also tends to appreciate with inflation.</p>
+      </section>
+      
+      <section class="keywords-section">
+        <h4>Related Inflation Topics</h4>
+        <div class="keywords-list">
+          <span class="keyword-tag">inflation calculator</span>
+          <span class="keyword-tag">purchasing power</span>
+          <span class="keyword-tag">compound interest</span>
+          <span class="keyword-tag">real return</span>
+          <span class="keyword-tag">CPI index</span>
+          <span class="keyword-tag">inflation hedge</span>
+          <span class="keyword-tag">future value</span>
+          <span class="keyword-tag">retirement inflation</span>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <section class="sponsorship-section">
+    <h3>🤝 Become a Sponsor</h3>
+    <p>Reach millions of financially-savvy users. Partner with FinanceHub 2026.</p>
+    <a href="mailto:sponsor.me.website@gmail.com" class="sponsorship-email">📧 sponsor.me.website@gmail.com</a>
+  </section>
+  
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>FinanceHub 2026</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tax-calc.html">Tax Calculator</a></li>
+          <li><a href="mortgage.html">Mortgage Calculator</a></li>
+          <li><a href="crypto.html">Crypto Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>All Tools</h4>
+        <ul>
+          <li><a href="inflation.html">Inflation Calculator</a></li>
+          <li><a href="invoice.html">Invoice Generator</a></li>
+          <li><a href="student-loans.html">Student Loan Calculator</a></li>
+          <li><a href="credit-cards.html">Credit Card Rewards</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>More Tools</h4>
+        <ul>
+          <li><a href="emergency-fund.html">Emergency Fund</a></li>
+          <li><a href="fire-timer.html">FIRE Calculator</a></li>
+          <li><a href="startup-costs.html">Startup Costs</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="mailto:sponsor.me.website@gmail.com">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FinanceHub. All rights reserved. 100% Privacy-First. No data stored.</p>
+    </div>
+  </footer>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    (function(){
+      const menuBtn=document.getElementById('mobileMenuBtn');
+      const navLinks=document.getElementById('navLinks');
+      if(menuBtn&&navLinks){menuBtn.addEventListener('click',()=>{navLinks.classList.toggle('active')});navLinks.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{navLinks.classList.remove('active')})})}
+      
+      function formatCurrency(value){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value)}
+      function parseInput(value){if(!value)return 0;return parseFloat(value.toString().replace(/[^0-9.-]/g,''))||0}
+      
+      let inflationChart=null;
+      
+      function calculateInflation(){
+        const currentSavings=parseInput(document.getElementById('currentSavings').value)||0;
+        const monthlyContrib=parseInput(document.getElementById('monthlyContrib').value)||0;
+        const returnRate=parseFloat(document.getElementById('returnRate').value)||0;
+        const inflationRate=parseFloat(document.getElementById('inflationRate').value)||0;
+        const timePeriod=parseInt(document.getElementById('timePeriod').value)||20;
+        
+        const monthlyRate=returnRate/100/12;
+        const numMonths=timePeriod*12;
+        
+        let nominalValue=currentSavings*Math.pow(1+monthlyRate,numMonths);
+        for(let i=0;i<numMonths;i++){nominalValue+=monthlyContrib*Math.pow(1+monthlyRate,numMonths-i-1)}
+        
+        const totalContrib=currentSavings+(monthlyContrib*numMonths);
+        const investmentGrowth=nominalValue-totalContrib;
+        
+        const realValue=nominalValue/Math.pow(1+inflationRate/100,timePeriod);
+        const inflationLoss=nominalValue-realValue;
+        
+        const realReturn=((1+returnRate/100)/(1+inflationRate/100)-1)*100;
+        
+        document.getElementById('nominalValue').textContent=formatCurrency(nominalValue);
+        document.getElementById('realValue').textContent=formatCurrency(realValue);
+        document.getElementById('totalContrib').textContent=formatCurrency(totalContrib);
+        document.getElementById('investmentGrowth').textContent=formatCurrency(investmentGrowth);
+        document.getElementById('inflationLoss').textContent=formatCurrency(inflationLoss);
+        document.getElementById('realReturn').textContent=realReturn.toFixed(2)+'%';
+        document.getElementById('todayEquivalent').textContent=formatCurrency(realValue);
+        
+        updateChart(currentSavings,monthlyContrib,returnRate,inflationRate,timePeriod);
+      }
+      
+      function updateChart(currentSavings,monthlyContrib,returnRate,inflationRate,years){
+        const ctx=document.getElementById('inflationChart').getContext('2d');
+        if(inflationChart)inflationChart.destroy();
+        
+        const labels=[],nominalData=[],realData=[];
+        const monthlyRate=returnRate/100/12;
+        
+        for(let year=0;year<=years;year+=2){
+          labels.push('Year '+year);
+          let tempBalance=currentSavings;
+          const numMonths=year*12;
+          for(let m=0;m<numMonths;m++){tempBalance=tempBalance*(1+monthlyRate)+monthlyContrib}
+          nominalData.push(tempBalance);
+          realData.push(tempBalance/Math.pow(1+inflationRate/100,year));
+        }
+        
+        inflationChart=new Chart(ctx,{type:'line',data:{labels:labels,datasets:[{label:'Nominal Value',data:nominalData,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,0.1)',fill:true,tension:0.4},{label:'Inflation-Adjusted Value',data:realData,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.1)',fill:true,tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:function(value){return'$'+(value/1000)+'k'}}}}}});
+      }
+      
+      document.getElementById('calculateBtn').addEventListener('click',function(){
+        const loadingOverlay=document.getElementById('loadingOverlay');
+        loadingOverlay.classList.add('active');
+        setTimeout(()=>{loadingOverlay.classList.remove('active');calculateInflation()},3000);
+      });
+      
+      document.querySelectorAll('.form-input').forEach(input=>{input.addEventListener('change',calculateInflation)});
+      
+      Chart.defaults.color='#94a3b8';
+      Chart.defaults.borderColor='rgba(148,163,184,0.1)';
+      
+      calculateInflation();
+    })();
+  </script>
+</body>
+</html>

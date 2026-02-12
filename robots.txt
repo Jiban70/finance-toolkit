@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemap location (Updated for your GitHub URL)
+Sitemap: https://jiban70.github.io/finance-toolkit/sitemap.xml
+
+# Crawl rate
+Crawl-delay: 1
